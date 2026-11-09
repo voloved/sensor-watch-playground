@@ -22,6 +22,7 @@ const PREORDER_END_DATE_LABEL = new Intl.DateTimeFormat('en-US', {
 }).format(PREORDER_END_DATE)
 
 const mainNavigationLinks = [
+  { label: 'Guides', href: 'guides/' },
   { label: 'Blog', href: 'blog/' },
   { label: 'Simulator', href: 'simulator/index.html' },
   { label: 'Playground', href: 'playground/' },
