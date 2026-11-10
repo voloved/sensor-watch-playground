@@ -39,18 +39,19 @@ function timeToSeconds(time: string) {
 
 export default function GuideVideo() {
   const [activeChapter, setActiveChapter] = useState(0)
+  const [playbackRequest, setPlaybackRequest] = useState(0)
   const chapter = chapters[activeChapter]
-  const videoUrl = `https://www.youtube-nocookie.com/embed/${videoId}?start=${timeToSeconds(chapter.time)}`
+  const videoUrl = `https://www.youtube-nocookie.com/embed/${videoId}?start=${timeToSeconds(chapter.time)}${playbackRequest > 0 ? '&autoplay=1' : ''}`
 
   return (
     <>
       <div className="overflow-hidden rounded-2xl bg-[#e9e5d9] shadow-sm">
         <iframe
-          key={videoUrl}
+          key={`${videoUrl}-${playbackRequest}`}
           className="aspect-video w-full"
           src={videoUrl}
           title={`Jolt installation and watch guide: ${chapter.title}`}
-          allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
           referrerPolicy="strict-origin-when-cross-origin"
           allowFullScreen
         />
@@ -66,7 +67,10 @@ export default function GuideVideo() {
               <button
                 type="button"
                 aria-pressed={activeChapter === index}
-                onClick={() => setActiveChapter(index)}
+                onClick={() => {
+                  setActiveChapter(index)
+                  setPlaybackRequest((request) => request + 1)
+                }}
                 className={`flex min-h-11 w-full items-center justify-between gap-3 rounded-xl px-4 py-2 text-left transition-colors ${
                   activeChapter === index
                     ? 'bg-[#152b25] text-white'
